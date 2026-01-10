@@ -2,10 +2,12 @@
 
 A professional, real-time logo design tool built with React and Tailwind CSS. Create stunning vector logos with customizable symbols, typography, colors, and layouts—then export them for your brand.
 
+🔗 **Live Demo**: [logocraft.williamfinken.com](https://logocraft.williamfinken.com)
+
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
-![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 
 ## ✨ Features
 
@@ -99,7 +101,7 @@ logocraft/
 
 ## 🚢 Deployment
 
-This project is configured for deployment to Cloudflare Pages:
+This project is configured for deployment to Cloudflare Workers at `logocraft.williamfinken.com`:
 
 ```bash
 # Build and deploy
@@ -114,7 +116,7 @@ npm run deploy
 - **Styling**: [Tailwind CSS 3](https://tailwindcss.com/)
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Fonts**: Google Fonts (Inter, Outfit, Playfair Display, JetBrains Mono)
-- **Hosting**: [Cloudflare Pages](https://pages.cloudflare.com/)
+- **Hosting**: [Cloudflare Workers](https://workers.cloudflare.com/)
 
 ## 📄 License
 

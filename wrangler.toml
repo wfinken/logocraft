@@ -1,3 +1,11 @@
+# Cloudflare Workers configuration
 name = "logocraft"
+main = "worker.js"
 compatibility_date = "2024-12-01"
-pages_build_output_dir = "./dist"
+
+[site]
+bucket = "./dist"
+
+[routes]
+pattern = "logocraft.williamfinken.com/*"
+zone_name = "williamfinken.com"
