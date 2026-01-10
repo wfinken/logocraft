@@ -38,6 +38,8 @@ A professional, real-time logo design tool built with React and Tailwind CSS. Cr
 
 ### 📤 Export
 - **SVG Export** — Scalable vector graphics for web and print
+- **PNG Export** — High-resolution PNG for web and print
+- **WEBP Export** — WebP format for web and print
 
 ## 🚀 Quick Start
 
