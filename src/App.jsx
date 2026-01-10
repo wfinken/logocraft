@@ -16,16 +16,23 @@ const App = () => {
 
     return (
         <div className="h-screen bg-slate-50 text-slate-900 flex flex-col font-sans overflow-hidden">
-            <div className="flex-1 flex overflow-hidden h-full">
-                {/* Sidebar */}
-                <aside className="w-96 bg-white border-r border-slate-200 overflow-y-auto p-6 space-y-8 scrollbar-thin pb-16 z-10">
-                    <header>
+            {/* Mobile Header - visible only on small screens */}
+            <header className="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-center flex-shrink-0">
+                <h1 className="text-lg font-black tracking-tight flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-blue-600" /> LogoCraft Pro
+                </h1>
+            </header>
+
+            <div className="flex-1 flex flex-col-reverse lg:flex-row overflow-hidden">
+                {/* Sidebar - scrollable options panel */}
+                <aside className="w-full lg:w-96 bg-white border-t lg:border-t-0 lg:border-r border-slate-200 overflow-y-auto p-4 lg:p-6 space-y-4 lg:space-y-8 scrollbar-thin pb-8 lg:pb-16 z-10 flex-shrink-0 max-h-[50vh] lg:max-h-none">
+                    <header className="hidden lg:block">
                         <h1 className="text-xl font-black tracking-tight flex items-center gap-2">
                             <Sparkles className="w-5 h-5 text-blue-600" /> LogoCraft Pro
                         </h1>
                     </header>
 
-                    <div className="space-y-6">
+                    <div className="space-y-4 lg:space-y-6">
                         <IdentityPanel state={state} setState={setState} />
                         <LayoutPanel state={state} setState={setState} />
                         <TypographyPanel state={state} setState={setState} />
@@ -36,7 +43,7 @@ const App = () => {
                     </div>
                 </aside>
 
-                {/* Preview */}
+                {/* Preview - shown first on mobile due to flex-col-reverse */}
                 <PreviewArea state={state} setState={setState} />
             </div>
         </div>

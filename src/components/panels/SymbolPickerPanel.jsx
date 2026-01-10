@@ -35,7 +35,7 @@ const SymbolPickerPanel = ({ state, setState }) => {
                             className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs outline-none focus:ring-2 focus:ring-blue-500"
                         />
                     </div>
-                    <div className="grid grid-cols-6 gap-2 max-h-[140px] overflow-y-auto p-1 scrollbar-thin">
+                    <div className="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-[140px] overflow-y-auto p-1 scrollbar-thin">
                         {filteredIcons.map(icon => (
                             <button
                                 key={icon.id}
