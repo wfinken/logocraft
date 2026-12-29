@@ -1,6 +1,9 @@
-# Cloudflare Workers configuration
 name = "logocraft"
 compatibility_date = "2024-12-01"
+
+# `wrangler deploy` builds first, so it never ships a stale or missing dist.
+[build]
+command = "npm run build"
 
 [assets]
 directory = "./dist"

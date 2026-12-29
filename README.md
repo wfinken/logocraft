@@ -1,131 +1,52 @@
-# LogoCraft Pro ✨
+# LogoCraft
 
-A professional, real-time logo design tool built with React and Tailwind CSS. Create stunning vector logos with customizable symbols, typography, colors, and layouts—then export them for your brand.
+Combine a symbol, a typeface and a palette into a logo, see it in use, and save clean vector files or a full brand kit. Runs entirely in the browser; nothing you type leaves your machine.
 
-🔗 **Live Demo**: [logocraft.williamfinken.com](https://logocraft.williamfinken.com)
+**[logocraft.williamfinken.com](https://logocraft.williamfinken.com)**
 
-![React](https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
-![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![Six logos made with LogoCraft](public/og.jpg)
 
-## ✨ Features
+## What it does
 
-### 🎨 Design Tools
-- **Symbol Library** — 90+ curated SVG icons across 10 categories (Tech, Finance, Commerce, Travel, Creative, Health, Nature, Abstract, Food, Education, Sports)
-- **Monogram Mode** — Generate initials-based logos from your brand name
-- **Container Shapes** — Circle, squircle, and shield options with customizable borders
-- **Layout Options** — Stacked, horizontal, and tower arrangements
+- **Name**: 18 typefaces previewed with your own name, with weight, letter spacing, capitals and a separately set tagline.
+- **Symbol**: 31 geometric marks, 175 icons or a monogram, bare or in one of seven badges. Badges can be solid, outlined or have the symbol cut out.
+- **Layout**: side by side or stacked, one line or one word per line, with size and spacing.
+- **Color**: twelve palettes or your own colors, solid or gradient, on a color or a transparent background.
+- **In use**: the logo on business cards, a phone, a browser tab, in one color and at small sizes.
+- **Shuffle** for a new direction, with undo and redo. Your design is saved in the browser.
+- **Export**
+  - SVG with all lettering converted to outlines, so it looks the same without the fonts
+  - PNG and WebP up to 4096 px
+  - A brand kit: the logo and symbol in color, black and white, plus favicons and app icons
 
-### 🔤 Typography
-- **4 Font Families** — Inter, Outfit, Playfair Display, and JetBrains Mono
-- **Full Control** — Font weight, letter spacing, and text case options
-- **Tagline Support** — Add a secondary tagline with independent styling
+## Development
 
-### 🎨 Color Engine
-- **5 Curated Palettes** — Midnight, Cyber, Royal, Sunset, and Gold
-- **Gradient Support** — Linear gradients with adjustable angle
-- **Custom Colors** — Full color picker for primary and secondary colors
-
-### 📐 Canvas Controls
-- **Symbol Transform** — Rotation, scale, position offset, and flip
-- **Stroke Options** — Variable stroke width with dashed line support
-- **Effects** — Drop shadow and golden ratio grid overlay
-
-### 📱 Preview
-- **Device Breakpoints** — Preview on desktop, tablet, and mobile viewports
-- **Toggle Controls** — Grid overlay, depth shadow, and text visibility
-
-### 📤 Export
-- **SVG Export** — Scalable vector graphics for web and print
-- **PNG Export** — High-resolution PNG for web and print
-- **WEBP Export** — WebP format for web and print
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+
-- npm or yarn
-
-### Installation
+Needs Node.js 20.19 or newer.
 
 ```bash
-# Clone the repository
-git clone https://github.com/williamfinken/logocraft.git
-cd logocraft
-
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-```
-
-The app will be available at `http://localhost:5173`
-
-## 📦 Project Structure
-
-```
-logocraft/
-├── src/
-│   ├── components/
-│   │   ├── panels/           # Sidebar control panels
-│   │   │   ├── ColorEnginePanel.jsx
-│   │   │   ├── ExportPanel.jsx
-│   │   │   ├── IdentityPanel.jsx
-│   │   │   ├── LayoutPanel.jsx
-│   │   │   ├── SymbolCanvasPanel.jsx
-│   │   │   ├── SymbolPickerPanel.jsx
-│   │   │   └── TypographyPanel.jsx
-│   │   ├── LogoSVG.jsx       # Main logo renderer
-│   │   └── PreviewArea.jsx   # Preview canvas with controls
-│   ├── constants/
-│   │   └── data.js           # Icon library, palettes, fonts
-│   ├── utils/
-│   │   └── helpers.js        # Utility functions
-│   ├── App.jsx               # Main application
-│   ├── main.jsx              # Entry point
-│   └── index.css             # Global styles
-├── index.html
-├── tailwind.config.js
-├── vite.config.js
-└── wrangler.toml             # Cloudflare Pages config
-```
-
-## 🛠️ Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server with HMR |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build locally |
-| `npm run deploy` | Deploy to Cloudflare Pages |
-
-## 🚢 Deployment
-
-This project is configured for deployment to Cloudflare Workers at `logocraft.williamfinken.com`:
-
-```bash
-# Build and deploy
+npm run dev      # http://localhost:5173
+npm run lint
+npm test
 npm run build
-npm run deploy
+npm run deploy   # Cloudflare Workers; builds first
 ```
 
-## 🧰 Tech Stack
+## How it fits together
 
-- **Framework**: [React 18](https://react.dev/)
-- **Build Tool**: [Vite 6](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS 3](https://tailwindcss.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Fonts**: Google Fonts (Inter, Outfit, Playfair Display, JetBrains Mono)
-- **Hosting**: [Cloudflare Workers](https://workers.cloudflare.com/)
+`src/logo` turns settings into SVG and knows nothing about React or the page. The preview, the mockups, every export and the tests all call the same `drawLogo`, so files match what's on screen.
 
-## 📄 License
+| Path | Role |
+| --- | --- |
+| `src/logo/draw.js` | Layout, paint and the SVG itself |
+| `src/logo/text.js` | Sets text as outlines, with kerning and tracking |
+| `src/logo/badges.js` | Badge shapes |
+| `src/logo/catalog.js` | Typefaces, palettes and default settings |
+| `src/logo/symbols.json` | Generated by `npm run symbols`; don't edit by hand |
+| `scripts/` | The geometric marks and the list of icons |
+| `src/lib` | Font loading, export, undo history, saved settings |
+| `src/components` | The React interface |
 
-MIT License — feel free to use this project for personal or commercial purposes.
+To add a symbol, draw it in `scripts/marks.mjs` or add a [Lucide](https://lucide.dev) name in `scripts/build-symbols.mjs`, then run `npm run symbols`.
 
----
-
-<p align="center">
-  Built with ❤️ using React + Vite + Tailwind
-</p>
+Built with React, Vite, [opentype.js](https://opentype.js.org) and [Fontsource](https://fontsource.org). Icons are from Lucide (ISC License). The typefaces are open source, each under the license in its Fontsource package.
