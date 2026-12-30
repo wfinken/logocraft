@@ -1,26 +1,53 @@
 {
-    "name": "logocraft",
-    "private": true,
-    "version": "1.0.0",
-    "type": "module",
-    "scripts": {
-        "dev": "vite",
-        "build": "vite build",
-        "preview": "vite preview",
-        "deploy": "wrangler deploy"
-    },
-    "dependencies": {
-        "@cloudflare/kv-asset-handler": "^0.4.1",
-        "lucide-react": "^0.468.0",
-        "react": "^18.3.1",
-        "react-dom": "^18.3.1"
-    },
-    "devDependencies": {
-        "@vitejs/plugin-react": "^4.3.4",
-        "autoprefixer": "^10.4.20",
-        "postcss": "^8.4.49",
-        "tailwindcss": "^3.4.17",
-        "vite": "^6.0.6",
-        "wrangler": "^3.99.0"
-    }
+  "name": "logocraft",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "test": "node --test test/*.test.js",
+    "preview": "vite preview",
+    "symbols": "node scripts/build-symbols.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.2.8",
+    "@fontsource/archivo": "^5.0.0",
+    "@fontsource/big-shoulders-display": "^5.0.0",
+    "@fontsource/bodoni-moda": "^5.0.0",
+    "@fontsource/bricolage-grotesque": "^5.0.0",
+    "@fontsource/caprasimo": "^5.0.0",
+    "@fontsource/cormorant-garamond": "^5.0.0",
+    "@fontsource/dela-gothic-one": "^5.0.0",
+    "@fontsource/fraunces": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/michroma": "^5.0.0",
+    "@fontsource/outfit": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "@fontsource/righteous": "^5.0.0",
+    "@fontsource/syne": "^5.0.0",
+    "@fontsource/unbounded": "^5.0.0",
+    "@fontsource/young-serif": "^5.0.0",
+    "@fontsource/zilla-slab": "^5.0.0",
+    "fflate": "^0.8.4",
+    "opentype.js": "^2.0.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "svgpath": "^2.8.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "lucide-static": "^1.96.0",
+    "svg-path-bounds": "^1.0.2",
+    "vite": "^7.2.4",
+    "wrangler": "^4.177.0"
+  }
 }
